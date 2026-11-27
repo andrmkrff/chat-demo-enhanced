@@ -2,9 +2,9 @@
 
 English | [Русский](./README.ru.md) 
 
-An enhanced fork of [deepseek-ai/chat-demo](/goto?url=CAESYAHEIkXXE_CPUFO85l3UEaiDa3qz_R6OOzaVnAJxbCM6Fdlo-MLAUWumh743PZnjzAieAfHHX64AjMcanD_ablTo7cTDj6kivWgUMiwetPOHm-CIYxK_Fzpmj41zUBtHEw) adding one-click single-chat export to **Markdown (.md)** and standalone **HTML (.html)**. 
+An enhanced fork of [deepseek-ai/chat-demo](https://andrmkrff.github.io/chat-demo-enhanced/) adding one-click single-chat export to **Markdown (.md)** and standalone **HTML (.html)**. 
 
-**Live Demo:** [andrmkrff.github.io/chat-demo-enhanced](/goto?url=CAESZwHEIkXXKNzIieOg91ze8QZnX_Kp26F34ZdKlzgvWdJAEojQVfdBcphkBxqzWVZBQDyMUcCIgptlTkcUKDiUZzPcaV2b7DD6cf0B1NrW9PSjIFK0Jl44ip3SCxkfAeXd8aQAQ6z84Ik) 
+**Live Demo:** [andrmkrff.github.io/chat-demo-enhanced](https://andrmkrff.github.io/chat-demo-enhanced/) 
 
 A static web chat client utilizing the DeepSeek API directly from the browser with local storage for keys and history. 
 
@@ -45,4 +45,4 @@ Format code with oxfmt
 
 #### License
 
-MIT — inherited from [deepseek-ai/chat-demo](/goto?url=CAESYAHEIkXXE_CPUFO85l3UEaiDa3qz_R6OOzaVnAJxbCM6Fdlo-MLAUWumh743PZnjzAieAfHHX64AjMcanD_ablTo7cTDj6kivWgUMiwetPOHm-CIYxK_Fzpmj41zUBtHEw).
+MIT — inherited from [deepseek-ai/chat-demo](https://andrmkrff.github.io/chat-demo-enhanced/).

@@ -1,8 +1,8 @@
 #### chat-demo-enhanced
 
-Улучшенный форк репозитория [deepseek-ai/chat-demo](/goto?url=CAESYAHEIkXXeNMTtp6uSCim-F68Uy_srrc-cstKFXBkIOXwC3f5fxakSunmsXnqVvCPs5xhTqK8vwPfowHprSMhG3vEygT9F_NNfVuMIOdgwsh900kSVxU5U_WrtM50CwSjlA) с поддержкой экспорта отдельного чата в **Markdown (.md)** и автономный **HTML (.html)**. 
+Улучшенный форк репозитория [deepseek-ai/chat-demo](https://andrmkrff.github.io/chat-demo-enhanced/) с поддержкой экспорта отдельного чата в **Markdown (.md)** и автономный **HTML (.html)**. 
 
-**Живая демо-версия:** [andrmkrff.github.io/chat-demo-enhanced](/goto?url=CAESZwHEIkXXKDLk5sN5UsVHmI8SY920YWPvog1nhwb7urx7WsmMoLOeHj0qOGpMvaiaX91bG7Xbxj_WlHNOy_Ro4VxkS9BwNbkoRuwIVI8MpEBWYHw9YyI3RUveByeMo-q78AjSlQnc23o) 
+**Живая демо-версия:** [andrmkrff.github.io/chat-demo-enhanced](https://andrmkrff.github.io/chat-demo-enhanced/) 
 
 Статический веб-клиент на базе API DeepSeek, не требующий серверной части: браузер подключается напрямую к API, а история переписки и ключи хранятся локально. 
 
@@ -70,4 +70,4 @@ pnpm build
 
 #### Лицензия
 
-MIT — унаследовано от [deepseek-ai/chat-demo](/goto?url=CAESYAHEIkXXeNMTtp6uSCim-F68Uy_srrc-cstKFXBkIOXwC3f5fxakSunmsXnqVvCPs5xhTqK8vwPfowHprSMhG3vEygT9F_NNfVuMIOdgwsh900kSVxU5U_WrtM50CwSjlA).
+MIT — унаследовано от [deepseek-ai/chat-demo](https://andrmkrff.github.io/chat-demo-enhanced/).
