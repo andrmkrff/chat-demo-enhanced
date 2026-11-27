@@ -14,6 +14,7 @@ import {
 import { useSettings } from '../settings.js'
 import { appendBranch, getVisibleMessages, normalizeSession, selectVersion } from './branches.js'
 import * as db from './db.js'
+import { createDemoSession, markDemoSessionSeeded, shouldSeedDemoSession } from './demoSession.js'
 import {
   clearAllDrafts,
   clearDraft,
@@ -308,7 +309,20 @@ export const initChat = (): Promise<void> => {
     try {
       const summaries = await db.loadSessionSummaries()
       if (epoch === historyEpoch) {
-        set({ ready: true, sessions: sortSessions(summaries) })
+        if (shouldSeedDemoSession(summaries.length)) {
+          const demo = createDemoSession()
+          await db.saveSession(demo)
+          markDemoSessionSeeded()
+          touchSession(demo.id)
+          set({
+            ready: true,
+            sessions: [toSessionSummary(demo)],
+            sessionCache: { [demo.id]: demo },
+            activeId: demo.id,
+          })
+        } else {
+          set({ ready: true, sessions: sortSessions(summaries) })
+        }
       }
     } catch (error) {
       if (epoch === historyEpoch) {
