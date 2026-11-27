@@ -1,75 +1,48 @@
-# chat-demo
+#### chat-demo-enhanced
 
-English | [简体中文](README.zh-CN.md)
+English | [Русский](./README.ru.md) 
 
-A static chat demo powered by the DeepSeek API. No application backend is required: the browser connects directly to the configured API service.
+An enhanced fork of [deepseek-ai/chat-demo](/goto?url=CAESYAHEIkXXE_CPUFO85l3UEaiDa3qz_R6OOzaVnAJxbCM6Fdlo-MLAUWumh743PZnjzAieAfHHX64AjMcanD_ablTo7cTDj6kivWgUMiwetPOHm-CIYxK_Fzpmj41zUBtHEw) adding one-click single-chat export to **Markdown (.md)** and standalone **HTML (.html)**. 
 
-You can [try the app online](https://deepseek-ai.github.io/chat-demo/) or download the archive from [Releases](https://github.com/deepseek-ai/deepseek-chat-demo/releases), extract it, and double-click `index.html` to use it locally without installation or a build. Enter your API key in Settings before your first chat.
+**Live Demo:** [andrmkrff.github.io/chat-demo-enhanced](/goto?url=CAESZwHEIkXXKNzIieOg91ze8QZnX_Kp26F34ZdKlzgvWdJAEojQVfdBcphkBxqzWVZBQDyMUcCIgptlTkcUKDiUZzPcaV2b7DD6cf0B1NrW9PSjIFK0Jl44ip3SCxkfAeXd8aQAQ6z84Ik) 
 
-## Getting started
+A static web chat client utilizing the DeepSeek API directly from the browser with local storage for keys and history. 
 
-Install Node.js 22.12+ and pnpm, then run:
+#### What's New & Core Features
 
-```sh
-git clone https://github.com/deepseek-ai/chat-demo.git
-cd chat-demo
+- **Single-Chat Export:** Export active branches to .md or standalone .html (with dark/light themes, collapsible Thinking blocks, and code copy buttons) directly from the header.
+- **Full Functionality:** Multi-conversation management, streaming replies, deep thinking, web search, source citations, file attachments, voice input, KaTeX math, and Mermaid diagrams.
+- **Backup & Storage:** Settings and keys reside in localStorage; chat history is kept in IndexedDB. Full workspace backup/restore via ZIP is available in **Settings → Data**.
+
+#### Getting Started
+
+bash
+
+git clone https://github.com/andrmkrff/chat-demo-enhanced.git
+cd chat-demo-enhanced
 pnpm install
 pnpm dev
-```
 
-Open http://localhost:8090.
+Используйте код с осторожностью.
 
-To build the static site:
+Скопировать код в буфер обмена.
 
-```sh
-pnpm build
-```
+Open http://localhost:8090 and configure your DeepSeek API key in **Settings**. Run pnpm build to compile the static site into dist/. 
 
-The output is written to `dist/`. Deploy it to a static web server or open `dist/index.html` directly. Opening the file directly requires browser support for storage on `file://` pages and an API service that permits their cross-origin requests.
+#### Development Commands
 
-## Features
+CommandDescription
+**pnpm dev**
+Start development server
+**pnpm build**
+Build production bundle into dist/
+**pnpm type**
+Run TypeScript type checks
+**pnpm lint**
+Lint code with oxlint
+**pnpm format**
+Format code with oxfmt
 
-- Multiple conversations with automatic titles, renaming, and deletion; edit prompts, regenerate replies, and switch between message branches.
-- Streaming replies, deep thinking, smart search, link reading, and source citations; stop generation or continue eligible replies.
-- Upload, paste, or drag and drop attachments; use voice input and read replies aloud. A live audio spectrum appears in the first row of the input area while recording on mobile.
-- Markdown, syntax highlighting, KaTeX math, and Mermaid diagrams.
-- Simplified Chinese and English, light and dark themes, mobile layouts, location settings, and chat history import and export.
+#### License
 
-## Data and storage
-
-Your API key and settings are stored in the browser's localStorage. Conversations and original attachments are stored in IndexedDB. Local data is isolated by browser profile and site origin. Sending messages, uploading attachments, and using speech features sends the relevant content to the configured API service.
-
-History import and export in Settings use ZIP archives. After confirmation and successful validation, importing replaces all local conversations and attachments. Exports include conversations and locally available original images, but exclude API keys, settings, and original non-image attachments. See the [history import/export documentation (Chinese)](src/services/chat/history/README.md) for the archive format and preservation details.
-
-Settings → Data → Delete all chats clears all local conversations, original attachments, and unsent drafts after confirmation. It stops ongoing replies and returns to a new chat. Your API key and settings are preserved; files already uploaded to the API service are not deleted.
-
-## Development
-
-| Command       | Description                  |
-| ------------- | ---------------------------- |
-| `pnpm dev`    | Start the development server |
-| `pnpm build`  | Build into `dist/`           |
-| `pnpm type`   | Run TypeScript type checks   |
-| `pnpm lint`   | Lint with oxlint             |
-| `pnpm format` | Format with oxfmt            |
-
-[rspack.config.ts](rspack.config.ts) uses `https://api.deepseek.com` by default. Use `createConfig({ apiOrigin, devServer })` to customize the API origin and development server proxy.
-
-Chat uses `deepseek-flash` by default through Anthropic-compatible Messages / Files APIs. Speech features use ASR / TTS endpoints. Requests include extensions for search, link reading, titles, and `latest_reminder`, so the configured service must support the corresponding capabilities. Supported attachment formats are determined by server-side validation.
-
-```text
-src/
-  app/                 Application layout, themes, and global styles
-  components/          Chat, settings, Markdown, and other UI components
-  i18n/                English and Chinese translations
-  services/
-    api/               API requests, SSE, and protocol types
-    chat/              Conversations, message branches, storage, and history import/export
-    markdown/          Markdown parsing, syntax highlighting, and diagrams
-    speech/            Audio recording and read-aloud playback
-  utils/               Shared utilities
-```
-
-## License
-
-[MIT](LICENSE). The build copies the license to `dist/LICENSE`; include it when distributing the app. Third-party dependencies are subject to their own licenses.
+MIT — inherited from [deepseek-ai/chat-demo](/goto?url=CAESYAHEIkXXE_CPUFO85l3UEaiDa3qz_R6OOzaVnAJxbCM6Fdlo-MLAUWumh743PZnjzAieAfHHX64AjMcanD_ablTo7cTDj6kivWgUMiwetPOHm-CIYxK_Fzpmj41zUBtHEw).
