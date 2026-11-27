@@ -18,9 +18,15 @@ function sanitizeFilename(title: string): string {
 
 function getActiveThread(session: Session): Message[] {
   const messages = session.messages || []
-  if (messages.length === 0) return []
-  if (session.rootMessageId === undefined) return messages
-  if (session.rootMessageId === null) return []
+  if (messages.length === 0) {
+    return []
+  }
+  if (session.rootMessageId === undefined) {
+    return messages
+  }
+  if (session.rootMessageId === null) {
+    return []
+  }
 
   const byId = new Map<string, Message>()
   const childrenMap = new Map<string, Message[]>()
@@ -104,8 +110,10 @@ function markdownToHtml(md: string): string {
   text = text
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>')
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
-
+    .replace(
+      /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,
+      '<a href="$2" target="_blank" rel="noopener">$1</a>'
+    )
 
   // 5. Разбор строк: заголовки, списки, разделители, абзацы
   const lines = text.split('\n')
